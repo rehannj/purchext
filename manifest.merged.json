@@ -1,0 +1,68 @@
+{
+  "manifest_version": 3,
+  "name": "TC Web Extension - Merged",
+  "description": "Unified extension combining multiple features with authentication system",
+  "version": "2.0.0",
+  "icons": {
+    "16": "thumb/tc_wp.png",
+    "48": "thumb/tc_wp.png",
+    "128": "thumb/tc_wp.png"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs",
+    "storage",
+    "cookies"
+  ],
+  "optional_permissions": [
+    "webRequest"
+  ],
+  "host_permissions": [
+    "https://taacaa.jp/*",
+    "https://purchase.datawise.pk/*"
+  ],
+  "background": {
+    "service_worker": "src/background/background-main.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://taacaa.jp/*"],
+      "js": [
+        "jquery.js",
+        "jquery_ui.js",
+        "src/core/storage/storage-manager.js",
+        "src/core/events/event-bus.js",
+        "src/core/logger/logger.js",
+        "src/core/api/api-client.js",
+        "src/core/auth/auth-manager.js",
+        "config/config.js",
+        "src/utils/constants.js",
+        "src/content/content-main.js",
+        "content.js"
+      ],
+      "css": [
+        "styles/common.css",
+        "design.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "TC Web Extension"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "sprites.png",
+        "assets/**/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

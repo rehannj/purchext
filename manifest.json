@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Tc Web winning portal",
+  "description": "This extension is developed to see the auction on winning cars.",
+  "icons": {
+    "16": "thumb/tc_wp.png",
+    "48": "thumb/tc_wp.png",
+    "128": "thumb/tc_wp.png"
+  },
+  "version": "1.0",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs",
+    "webRequest",
+    "storage",
+    "cookies"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "name": "TAA CAA Extension",
+      "matches": ["https://taacaa.jp/*"],
+      "js": ["jquery.js", "jquery_ui.js", "src/sites/taacaa/content.js"],
+      "css": ["design.css"]
+    }
+    // Add more sites here:
+    // {
+    //   "name": "Another Site Extension",
+    //   "matches": ["https://another-site.com/*"],
+    //   "js": ["jquery.js", "jquery_ui.js", "src/sites/another-site/content.js"],
+    //   "css": ["design.css"]
+    // }
+  ],
+  "host_permissions": [
+    "https://taacaa.jp/*" 
+  ],
+  "web_accessible_resources": [
+    {
+       "resources": [
+          
+          "sprites.png"
+         
+       ],
+       "matches": ["<all_urls>"]
+    }
+ ]
+}
