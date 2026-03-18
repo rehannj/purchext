@@ -14,7 +14,8 @@
     "tabs",
     "webRequest",
     "storage",
-    "cookies"
+    "cookies",
+    "downloads"
   ],
   "background": {
     "service_worker": "background.js"
